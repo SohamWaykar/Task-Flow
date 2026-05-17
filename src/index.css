@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TaskFlow design system — dark-first, modern SaaS, "Linear meets Trello" */
+
+@layer base {
+  :root {
+    --background: 240 20% 98%;
+    --foreground: 240 15% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 12%;
+
+    --primary: 252 87% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 90% 75%;
+
+    --secondary: 240 10% 95%;
+    --secondary-foreground: 240 15% 20%;
+
+    --muted: 240 10% 95%;
+    --muted-foreground: 240 8% 45%;
+
+    --accent: 252 87% 96%;
+    --accent-foreground: 252 87% 35%;
+
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 65% 45%;
+    --warning: 38 95% 55%;
+    --info: 210 90% 58%;
+
+    --priority-low: 200 70% 55%;
+    --priority-medium: 38 95% 55%;
+    --priority-high: 18 90% 58%;
+    --priority-urgent: 0 80% 60%;
+
+    --border: 240 10% 90%;
+    --input: 240 10% 90%;
+    --ring: 252 87% 65%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(252 87% 65%), hsl(280 90% 70%));
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(252 87% 65% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(280 90% 70% / 0.12) 0px, transparent 50%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(240 18% 99%), hsl(240 12% 96%));
+
+    --shadow-sm: 0 1px 2px hsl(240 15% 12% / 0.04);
+    --shadow-md: 0 4px 12px hsl(240 15% 12% / 0.06);
+    --shadow-lg: 0 12px 32px -8px hsl(240 15% 12% / 0.12);
+    --shadow-glow: 0 0 32px hsl(252 87% 65% / 0.25);
+    --shadow-card: 0 1px 3px hsl(240 15% 12% / 0.06), 0 1px 2px hsl(240 15% 12% / 0.04);
+
+    --sidebar-background: 240 18% 99%;
+    --sidebar-foreground: 240 15% 25%;
+    --sidebar-primary: 252 87% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 94%;
+    --sidebar-accent-foreground: 240 15% 15%;
+    --sidebar-border: 240 10% 90%;
+    --sidebar-ring: 252 87% 65%;
+  }
+
+  .dark {
+    --background: 240 20% 7%;
+    --foreground: 240 10% 95%;
+
+    --card: 240 18% 10%;
+    --card-foreground: 240 10% 95%;
+
+    --popover: 240 18% 10%;
+    --popover-foreground: 240 10% 95%;
+
+    --primary: 252 95% 72%;
+    --primary-foreground: 240 20% 8%;
+    --primary-glow: 270 95% 78%;
+
+    --secondary: 240 15% 14%;
+    --secondary-foreground: 240 10% 92%;
+
+    --muted: 240 15% 14%;
+    --muted-foreground: 240 8% 60%;
+
+    --accent: 252 50% 22%;
+    --accent-foreground: 252 95% 88%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 50%;
+    --warning: 38 95% 60%;
+    --info: 210 90% 65%;
+
+    --priority-low: 200 80% 65%;
+    --priority-medium: 38 95% 62%;
+    --priority-high: 18 95% 65%;
+    --priority-urgent: 0 85% 67%;
+
+    --border: 240 15% 18%;
+    --input: 240 15% 16%;
+    --ring: 252 95% 72%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(252 95% 65%), hsl(280 95% 72%));
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(252 95% 50% / 0.18) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(280 90% 55% / 0.14) 0px, transparent 50%);
+    --gradient-sidebar: linear-gradient(180deg, hsl(240 22% 9%), hsl(240 20% 7%));
+
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 12px 32px -8px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 32px hsl(252 95% 65% / 0.35);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 240 22% 8%;
+    --sidebar-foreground: 240 10% 85%;
+    --sidebar-primary: 252 95% 72%;
+    --sidebar-primary-foreground: 240 20% 8%;
+    --sidebar-accent: 240 18% 13%;
+    --sidebar-accent-foreground: 240 10% 95%;
+    --sidebar-border: 240 18% 15%;
+    --sidebar-ring: 252 95% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+}
+
+@layer utilities {
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-mesh { background-image: var(--gradient-mesh); }
+  .gradient-sidebar { background: var(--gradient-sidebar); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elegant { box-shadow: var(--shadow-lg); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-balance { text-wrap: balance; }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/60;
+  }
+}
